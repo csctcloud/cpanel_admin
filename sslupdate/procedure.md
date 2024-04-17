@@ -5,6 +5,7 @@
 * New SSL certificate in PEM format saved in `sslupdate/cert.pem`
 * Test set of cPanel accounts (username and domain) saved in `sslupdate/testset.csv`
 * Full set of cPanel accounts (username and domain) saved in `sslupdate/fullset.csv`
+  * **Check this only contains cPanel accounts which come under the `panel.uwe.ac.uk` domain**
 
 ## Procedure
 ### 1. Test Certificate Update
