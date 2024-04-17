@@ -40,22 +40,20 @@ async def update_ssl(
         for domain in domains:
             try:
                 async with api.remove_certificate(session, domain) as response:
-                    status = await response.json(content_type="text/plain")
+                    status = await response.json()
 
                     if "metadata" in status and status["metadata"]["result"] == 1:
                         async with api.add_certificate(
                             session, domain, crt, key, cab
                         ) as response:
-                            status = await response.json(content_type="text/plain")
+                            status = await response.json()
 
                             if status["data"]["uapi"]["status"] == 1:
                                 if redirect:
                                     async with api.redirect_https(
                                         session, domain
                                     ) as response:
-                                        status = await response.json(
-                                            content_type="text/plain"
-                                        )
+                                        status = await response.json()
 
                                 successful.append(domain)
                             else:
