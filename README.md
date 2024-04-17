@@ -38,7 +38,12 @@ optional arguments:
 | etc.                                 |
 
 ## SSL functions
-*With the setup of AutoSSL in the server these should no longer be required--new accounts will automatically have SSL certificates generated*
+
+### csv file spec
+| *username* | *domain*               |
+| ---------- | ---------------------- |
+| t1test     | t1test.panel.uwe.ac.uk |
+| etc.                                |
 
 ### Update SSL Certificates
 ```
