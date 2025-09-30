@@ -1,13 +1,11 @@
-import urllib.parse
-
 import aiohttp
+from passwordgenerator import pwgenerator
 
 
 class Account:
     rawusername: str
     username: str
     email: str
-    password: str
     domain: str
 
     def __init__(self, username: str, email: str):
@@ -15,19 +13,13 @@ class Account:
         self.username = username.replace("-", "")
 
         if len(self.username) > 16:
-            raise Exception(f"Account username too long: { self.username }")
+            raise Exception(f"Account username too long: {self.username}")
 
         self.email = email.lower()
-        self.password = self.generate_password()
 
     def generate_password(self) -> str:
-        return (
-            self.username[0].upper()
-            + self.username[1:-1]
-            + self.username[-1].upper()
-            + str(len(self.username))
-            + "$$"
-        )
+        self.password = pwgenerator.generate()
+        return self.password
 
 
 class WHMAPI:
@@ -47,18 +39,18 @@ class WHMAPI:
         self.version = version
 
     def api_url(self, endpoint: str) -> str:
-        return f"https://{ self.server }:{ self.port }/json-api/{ endpoint }"
+        return f"https://{self.server}:{self.port}/json-api/{endpoint}"
 
     def _call(self, session: aiohttp.ClientSession, endpoint: str, params: list[tuple]):
         url = self.api_url(endpoint)
-        headers = {"Authorization": f"whm { self.username }:{ self.token }"}
+        headers = {"Authorization": f"whm {self.username}:{self.token}"}
         params.append(("api.version", self.version))
         return session.request("GET", url, headers=headers, params=params)
 
     def create_account(
         self, session: aiohttp.ClientSession, account: Account, plan: str
     ):
-        account.domain = f"{ account.username }.{ self.server }"
+        account.domain = f"{account.username}.panel.uwe.ac.uk"
 
         return self._call(
             session,
@@ -66,7 +58,7 @@ class WHMAPI:
             [
                 ("domain", account.domain),
                 ("username", account.username),
-                ("password", account.password),
+                ("password", account.generate_password()),
                 ("contactemail", account.email),
                 ("plan", plan),
             ],

@@ -12,7 +12,9 @@ def load_accounts(file: str) -> list[Account]:
     with open(file) as input:
         rows = csv.DictReader(input)
         for row in rows:
-            accounts.append(Account(row["username"], ""))
+            acc = Account(row["username"], "")
+            acc.generate_password()
+            accounts.append(acc)
 
     return accounts
 
@@ -27,7 +29,7 @@ async def reset_passwords(
         for account in accounts:
             try:
                 async with api.reset_password(session, account) as response:
-                    status = await response.json(content_type="text/plain")
+                    status = await response.json(content_type="application/json")
 
                     if status["metadata"]["result"] == 1:
                         successful.append(account)
@@ -48,9 +50,7 @@ if __name__ == "__main__":
     load_dotenv()
 
     parser = ArgumentParser(description="bulk reset cPanel account passwords")
-    parser.add_argument(
-        "input", type=str, help="csv file to load input usernames from"
-    )
+    parser.add_argument("input", type=str, help="csv file to load input usernames from")
     parser.add_argument(
         "--debug",
         "-v",
@@ -78,14 +78,14 @@ if __name__ == "__main__":
     unsuccessful = []
     asyncio.run(reset_passwords(api, accounts, successful, unsuccessful))
 
-    debug(
-        f"Run finished: { len(successful) } passwords reset."
-    )
+    debug(f"Run finished: {len(successful)} passwords reset.")
 
     if len(unsuccessful) > 0 and args.debug:
-        debug(f"There was a problem resetting the password for { len(unsuccessful) } account(s):\n")
+        debug(
+            f"There was a problem resetting the password for {len(unsuccessful)} account(s):\n"
+        )
         for account, error in unsuccessful:
-            debug(f"{ account.username } - { error }")
+            debug(f"{account.username} - {error}")
 
     t = int(time.time())
     with open(f"output/{t}_reset_password_successful.csv", "w") as output:

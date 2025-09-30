@@ -87,13 +87,13 @@ if __name__ == "__main__":
     asyncio.run(create_accounts(api, accounts, args.plan, successful, unsuccessful))
 
     debug(
-        f"Run finished: { len(successful) } accounts created successfully under plan { args.plan }."
+        f"Run finished: {len(successful)} accounts created successfully under plan {args.plan}."
     )
 
     if len(unsuccessful) > 0 and args.debug:
-        debug(f"There was a problem creating { len(unsuccessful) } account(s):\n")
+        debug(f"There was a problem creating {len(unsuccessful)} account(s):\n")
         for account, error in unsuccessful:
-            debug(f"{ account.username } - { error }")
+            debug(f"{account.username} - {error}")
 
     t = int(time.time())
     with open(f"output/{t}_create_successful.csv", "w") as output:
