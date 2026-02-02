@@ -2,19 +2,24 @@
 A set of utility scripts to bulk manage cPanel accounts/domains.
 
 
-## Setup
+## How to use it
 1. Install Python 3
-2. Install virtualenv `python -m pip install virtualenv`
-3. Create a new virtual environment `python -m virtualenv .venv`
-4. Activate the virtual environment `source .venv/bin/activate` (linux) `.venv\Scripts\activate.bat` (Windows)
-5. Install python packages `pip install -r requirements.txt`
-
-## Usage
-1. Set server details, username, and API token in `.env` file
-2. Setup csv file with user details
-3. Activate the virtual environment `source .venv/bin/activate` (linux) `.venv\Scripts\activate.bat` (Windows)
-4. Call required python script with csv file as input (e.g. `python create_accounts.py --debug --plan 2023_students new_accounts.csv`)
-5. Check csv files in output folder for successful/unsuccessful API calls
+3. Clone this repository `git clone https://github.com/csctcloud/cpanel_admin.git` and change directory
+4. Install virtualenv `python -m pip install venv`
+5. Create a new virtual environment `python -m venv .venv`
+6. Activate the virtual environment `.venv\Scripts\activate.bat`
+7. Install python packages `pip install -r requirements.txt`
+8. Create an API token ("Manage API Tokens" on the WHM panel) - this needs to be created whilst logged in with the user that you want to own the newly created accounts. Select the 'Account Management' permissions, and also the 'Package Access' permissions if you want to use root-owned packages.
+9. Copy the example environment variable file (`.env.example`) to `.env` and set:
+    * `WHMSERVER` to the panel server address
+    * `WHMPORT` to 2087
+    * `WHMUSER` to the user you made the API token under
+    * `WHMTOKEN` to the API token
+10. Create csv file with users to be added, using the format below
+11. Activate the virtual environment (`.venv\Scripts\activate.bat` on Windows)
+12. Call the script to create accounts, using the csv file and name of the cPanel packaged to make them with: e.g. `python create_accounts.py --debug --plan 2023_students new_accounts.csv`
+13. Check csv files in output folder for successful/unsuccessful account creations
+14. Revoke API token once finished
 
 ## Creating Accounts
 ```
