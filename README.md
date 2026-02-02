@@ -5,7 +5,7 @@ A set of utility scripts to bulk manage cPanel accounts/domains.
 ## How to use it
 1. Install Python 3
 3. Clone this repository `git clone https://github.com/csctcloud/cpanel_admin.git` and change directory
-4. Install virtualenv `python -m pip install venv`
+4. Install virtualenv `python -m pip install virtualenv`
 5. Create a new virtual environment `python -m venv .venv`
 6. Activate the virtual environment `.venv\Scripts\activate.bat`
 7. Install python packages `pip install -r requirements.txt`
